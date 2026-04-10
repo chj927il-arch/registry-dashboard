@@ -1,0 +1,21 @@
+name = "registry-dashboard-api"
+main = "src/index.ts"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "registry-dashboard"
+database_id = "1f5e77c8-44b2-4ed3-a2a6-d263c1dad349"   # wrangler d1 create registry-dashboard 후 교체
+
+[vars]
+ALLOWED_ORIGIN = "https://registry-dashboard.pages.dev"  # 배포 후 실제 도메인으로 교체
+
+[env.preview]
+[env.preview.vars]
+ALLOWED_ORIGIN = "*"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "registry-dashboard"
+database_id = "1f5e77c8-44b2-4ed3-a2a6-d263c1dad349"

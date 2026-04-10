@@ -1,0 +1,19 @@
+{
+  "name": "registry-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:worker\" \"npm run dev:frontend\"",
+    "dev:worker": "cd worker && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "install:all": "cd worker && npm install && cd ../frontend && npm install",
+    "build:frontend": "cd frontend && npm run build",
+    "deploy:worker": "cd worker && npm run deploy",
+    "deploy:frontend": "cd frontend && npm run build && npx wrangler pages deploy dist --project-name=registry-dashboard",
+    "db:migrate:local": "cd worker && npm run db:migrate:local",
+    "db:migrate:remote": "cd worker && npm run db:migrate:remote"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
